@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+detections.db
+*.db
+static/captures/
+runs/
+models/*.pt
+*.pt
+uploads/
+*.egg-info/
+.DS_Store
+.env
+*.log
+dataset_agro/

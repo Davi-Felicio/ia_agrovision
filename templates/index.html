@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroVision AI</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>AgroVision AI</h1>
+        <p>Monitoramento rural com detecção de pessoas e veículos</p>
+    </div>
+    <div class="cam-status">
+        <span class="cam-dot offline" id="cam-dot"></span>
+        <span id="cam-label">Verificando câmera…</span>
+    </div>
+</header>
+
+<div class="main">
+
+    <!-- Camera feed -->
+    <div class="card camera-card">
+        <h2>Feed ao vivo</h2>
+        <img src="/video_feed" alt="Feed da câmera">
+        <p class="frame-hint">
+            Pressione <kbd>R</kbd> para forçar nova marcação
+            &nbsp;·&nbsp; <span id="reset-hint"></span>
+        </p>
+    </div>
+
+    <!-- Events table -->
+    <div class="card">
+        <h2>Eventos recentes</h2>
+        <div class="events-table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data/Hora</th>
+                        <th>Tipo</th>
+                        <th>Conf.</th>
+                        <th>Evidência</th>
+                    </tr>
+                </thead>
+                <tbody id="events-tbody">
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event.event_time }}</td>
+                        <td><span class="badge">{{ event.label }}</span></td>
+                        <td>{{ "%.2f"|format(event.confidence) }}</td>
+                        <td><a href="{{ event.image_path }}" target="_blank">Abrir</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- External context: weather + agro news -->
+    <div class="card context-card">
+        <h2>Contexto externo</h2>
+        <div id="weather-content" class="weather-loading">Carregando dados externos…</div>
+        <div id="news-content"></div>
+    </div>
+
+    <!-- Agent chat -->
+    <div class="card chat-card">
+        <h2>Agente AgroVision — análise de eventos</h2>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-form">
+            <textarea
+                id="chat-input"
+                placeholder="Pergunte sobre os eventos detectados… (Enter para enviar, Shift+Enter para nova linha)"
+            ></textarea>
+            <button id="chat-btn" onclick="sendMessage()">Enviar</button>
+        </div>
+        <p class="chat-hint">O agente usa os últimos 12 eventos como contexto · histórico mantido na sessão</p>
+    </div>
+
+</div>
+
+<script src="/static/dashboard.js"></script>
+</body>
+</html>
