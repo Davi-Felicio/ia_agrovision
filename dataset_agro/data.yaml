@@ -1,0 +1,10 @@
+path: dataset_agro
+train: images/train
+val: images/val
+
+names:
+  0: person
+  1: car
+  2: motorcycle
+  3: truck
+  4: bus

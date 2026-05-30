@@ -4,13 +4,36 @@ __pycache__/
 *.pyo
 detections.db
 *.db
-static/captures/
-runs/
+
+# Capturas de câmera (fotos geradas em runtime)
+static/captures/*
+!static/captures/.gitkeep
+
+# Runs e uploads (estrutura mantida, conteúdo ignorado)
+runs/*
+!runs/.gitkeep
+uploads/*
+!uploads/.gitkeep
+
+# Modelos YOLO
 models/*.pt
 *.pt
-uploads/
+
+# Dataset (mantém estrutura e data.yaml, ignora imagens e labels)
+dataset_agro/images/*
+!dataset_agro/images/.gitkeep
+dataset_agro/images/train/*
+!dataset_agro/images/train/.gitkeep
+dataset_agro/images/val/*
+!dataset_agro/images/val/.gitkeep
+dataset_agro/labels/*
+!dataset_agro/labels/.gitkeep
+dataset_agro/labels/train/*
+!dataset_agro/labels/train/.gitkeep
+dataset_agro/labels/val/*
+!dataset_agro/labels/val/.gitkeep
+
 *.egg-info/
 .DS_Store
 .env
 *.log
-dataset_agro/
